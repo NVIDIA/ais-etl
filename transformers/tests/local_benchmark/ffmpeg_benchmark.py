@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Local Benchmark for FFmpeg Transformer
 
@@ -19,8 +22,6 @@ Note:
     we used LibriSpeech Dataset.
   - Destination bucket is reset before processing.
   - For best results, run on a machine in same network (VCN) as AIS cluster.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 # pylint: disable=too-many-locals, broad-exception-caught

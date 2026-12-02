@@ -1,11 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 MD5 Hashing ETL Transformer (Fast-API)
 
 This module implements an ETL transformer as a FastAPI-based server
 that computes the MD5 checksum of each incoming request's payload
 and returns the hexadecimal digest in the response body.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import hashlib

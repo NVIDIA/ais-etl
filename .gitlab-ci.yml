@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 variables:
     CI_IMAGE: aistorage/gitlab-ci:latest
     RUNNER_TAG: ais-etl-ci
@@ -97,6 +100,10 @@ lint:
           if: '$CI_COMMIT_BRANCH == "main" || $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "web"'
         - when: manual
           allow_failure: true
+    before_script:
+        # Use a Python version with wheels for the native lint dependencies.
+        - uv venv --python 3.14 --seed .venv
+        - source .venv/bin/activate
     script:
         - make fmt-check
 

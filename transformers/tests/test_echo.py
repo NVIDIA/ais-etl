@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the Echo and Go Echo ETL transformers.
 
@@ -9,8 +12,6 @@ This module runs two parameterized test functions:
    - argument styles: FQN vs ""
 
 2. `test_go_echo_transformer` covers the Go-based Echo transformer for both image and text files.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import logging

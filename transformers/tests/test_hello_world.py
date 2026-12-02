@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the Hello-World ETL transformer.
 
@@ -6,8 +9,6 @@ and argument style (FQN vs relative), this test:
   1. Uploads two sample files into a fresh bucket.
   2. Creates an ETL job via `etl_factory`.
   3. Transforms each file and asserts the output equals `b"Hello World!"`.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import logging

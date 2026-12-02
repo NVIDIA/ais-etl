@@ -1,9 +1,10 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 A FastAPI-based beginner-friendly "Hello World" web server.
 
 Responds with "Hello World!" to any GET or PUT request.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 from aistore.sdk.etl.webserver.fastapi_server import FastAPIServer

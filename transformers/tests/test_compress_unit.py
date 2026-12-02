@@ -1,12 +1,12 @@
 #!/usr/bin/env python
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 
 """
 Integration tests for the Compress ETL Transformer (FastAPI).
 
 Tests the CompressServer functionality including compression, decompression,
 and etl_args override capabilities.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import os

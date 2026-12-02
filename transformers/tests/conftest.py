@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 PyTest fixtures for AIStore ETL transformer tests.
 
@@ -6,8 +9,6 @@ Provides:
 - `test_bck`: ephemeral bucket per test
 - `local_files`: map of test-file names to local paths
 - `etl_factory`: function to create and auto-clean ETLs
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 # pylint: disable=redefined-outer-name

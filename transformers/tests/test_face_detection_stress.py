@@ -1,7 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Stress testing Face Detection Transformer for 1 Million objects across all communication types.
-
-Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import logging

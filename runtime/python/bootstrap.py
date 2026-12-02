@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 ETL Container Launcher
 
@@ -7,8 +10,6 @@ This script bootstraps an ETL container by:
 2. Determining the server type (FastAPI, Flask, or HTTPMultiThreaded).
 3. Installing any required Python packages (via the PACKAGES env var).
 4. Starting the ETL server either in-process (for HTTPMultiThreaded) or by spawning an external process.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import os

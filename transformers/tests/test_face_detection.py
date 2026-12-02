@@ -1,9 +1,10 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the Face Detection ETL transformer.
 
 Tests face detection functionality in both single image and tar/webdataset modes.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import logging

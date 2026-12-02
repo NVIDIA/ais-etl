@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Face Detection ETL transformer (FastAPI)
 
@@ -7,8 +10,6 @@ Supports both individual images and tar/webdataset archives.
 Environment:
   FORMAT: Output image format (e.g., 'jpg', 'png')
   AIS_TARGET_URL: URL of the AIS target
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import os

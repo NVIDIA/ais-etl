@@ -1,8 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 A FastAPI-based ETL server that renames objects based on a regex pattern
 and stores them to a destination bucket with a new prefix.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import os

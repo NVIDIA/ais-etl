@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 FROM docker.io/library/golang:1.26-alpine AS builder
 
 RUN apk add --no-cache git gcc musl-dev

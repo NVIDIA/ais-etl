@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Compress ETL Transformer (FastAPI)
 
@@ -9,8 +12,6 @@ Environment Variables:
     COMPRESS_OPTIONS    - JSON string with compression options:
                          {"mode": "compress|decompress", "compression": "gzip|bz2"}
                          Default: {"mode": "compress", "compression": "gzip"}
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import bz2

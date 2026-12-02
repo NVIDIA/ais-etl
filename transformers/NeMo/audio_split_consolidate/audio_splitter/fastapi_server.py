@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Audio Splitter ETL Server
 
@@ -8,8 +11,6 @@ in the specified format.
 
 Example request:
     GET /path/to/audio?etl_args={"from_time":1.5,"to_time":3.0,"audio_format":"flac"}
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import json

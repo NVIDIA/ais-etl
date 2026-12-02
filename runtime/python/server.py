@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Entry point for launching a deserialized ETL server instance.
 This module reads a base64-encoded ETL class definition from the
@@ -11,8 +14,6 @@ This file serves as the application entry point for multi-worker uvicorn deploym
 When uvicorn is configured with multiple workers (num_workers > 1), it requires
 a separate module to import and run in worker processes, necessitating this
 dedicated server module.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import os

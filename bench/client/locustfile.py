@@ -1,11 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Test client for all the webservers.
 
 Steps to run:
 $ pip install locust
 $ locust
-
-Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
 """
 
 from locust import HttpUser, task

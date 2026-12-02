@@ -1,7 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the TorchVision ETL transformer.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import io

@@ -1,7 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 A FastAPI echo server that returns the input data as output.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 from aistore.sdk.etl.webserver.fastapi_server import FastAPIServer

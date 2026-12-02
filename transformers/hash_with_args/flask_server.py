@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 HashWithArgs ETL transformer (Flask)
 
@@ -6,8 +9,6 @@ optionally seeded via the `etl_args` query parameter.
 
 Environment:
   SEED_DEFAULT default integer seed if etl_args is missing or invalid (default: 0)
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import os

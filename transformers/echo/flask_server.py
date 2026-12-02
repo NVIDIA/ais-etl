@@ -1,8 +1,7 @@
-"""A simple echo server that returns the input data as output.
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
-
-"""
+"""A simple echo server that returns the input data as output."""
 
 from aistore.sdk.etl.webserver.flask_server import FlaskServer
 

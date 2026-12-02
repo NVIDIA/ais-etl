@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Benchmark script for transforming audio files using FFmpeg
 based on [NeMo's Speech Data Processor](https://github.com/NVIDIA/NeMo-speech-data-processor).

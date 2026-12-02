@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Audio Manager ETL Server
 
@@ -15,8 +18,6 @@ Environment variables:
 - ETL_NAME (required): Name of the ETL job to invoke.
 - DIRECT_FROM_TARGET: Whether to use direct_put (default: "true").
 - MAX_POOL_SIZE: HTTP connection pool size for AIS SDK client (default: "50").
-
-Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
 """
 
 import io

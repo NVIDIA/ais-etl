@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 A basic web server using FastAPI for demonstration purposes.
 
@@ -6,8 +9,6 @@ $ # with uvicorn
 $ uvicorn main:app --reload 
 $ # with multiple uvicorn processes managed by gunicorn
 $ gunicorn main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 
-
-Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
 """
 from fastapi import FastAPI, Request
 

@@ -1,10 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the Compress ETL transformer.
 
 Tests compression and decompression functionality with various compression types
 and modes.
-
-Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import gzip

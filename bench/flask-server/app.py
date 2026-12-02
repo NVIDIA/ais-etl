@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 A basic web server using Flask for demonstration purposes.
 
@@ -6,8 +9,6 @@ $ # with built-in flask server
 $ flask --app app run
 $ # with gunicorn
 $ gunicorn -w 4 'app:app'
-
-Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
 """
 import logging
 from flask import Flask, request

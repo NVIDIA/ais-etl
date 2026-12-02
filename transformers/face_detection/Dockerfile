@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 # Prior to building this image make you own kaggle_creds.json file
 # containing kaggle keys to download dataset
 FROM docker.io/library/python:3.11-slim

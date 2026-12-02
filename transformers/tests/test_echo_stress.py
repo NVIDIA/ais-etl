@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest-based stress suite for the Echo ETL transformer.
 
@@ -7,8 +10,6 @@ This module:
   - Runs the Echo ETL across all server/comm/FQN combinations.
   - Verifies object counts and payload correctness on a random sample.
   - Records per-test durations into `metrics.txt`.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import random

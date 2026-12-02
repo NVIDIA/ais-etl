@@ -1,14 +1,15 @@
 #!/usr/bin/env python
 
+#
+# SPDX-FileCopyrightText: Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+#
+
 """
 HTTP server for torchvision preprocessing transformations.
 """
 
 # pylint: disable=missing-class-docstring,missing-function-docstring,invalid-name,broad-exception-caught,missing-timeout,import-error
-
-#
-# Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
-#
 
 import argparse
 import io

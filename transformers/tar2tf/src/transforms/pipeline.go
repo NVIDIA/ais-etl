@@ -1,7 +1,9 @@
-// Package transforms provides tools to transform TAR to TFRecords files
 /*
- * Copyright (c) 2018-2020, NVIDIA CORPORATION. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 2018-2020 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
  */
+
+// Package transforms provides tools to transform TAR to TFRecords files
 package transforms
 
 import (

@@ -1,10 +1,13 @@
 /*
+ * SPDX-FileCopyrightText: Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
+/*
  * A basic webserver using golang
  *
  * Steps to run:
  * $ go run main.go
- *
- * Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
  */
 package main
 

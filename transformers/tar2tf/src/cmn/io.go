@@ -1,7 +1,9 @@
-// Package cmn common low-level types and utilities
 /*
- * Copyright (c) 2018-2020, NVIDIA CORPORATION. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 2018-2020 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
  */
+
+// Package cmn common low-level types and utilities
 package cmn
 
 import (

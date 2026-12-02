@@ -1,7 +1,9 @@
-// Package main is an entry point to Tar2Tf transformation
 /*
- * Copyright (c) 2018-2020, NVIDIA CORPORATION. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 2018-2020 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
  */
+
+// Package main is an entry point to Tar2Tf transformation
 package main
 
 import (

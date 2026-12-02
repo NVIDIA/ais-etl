@@ -1,9 +1,10 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the Keras Preprocessing ETL transformer (FastAPI version).
 
 Tests image preprocessing functionality with various transformations and modes.
-
-Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import io

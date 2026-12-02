@@ -1,10 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Integration test for the Parquet Parser ETL transformer.
 
 Tests parquet file conversion to JSON and CSV formats,
 following the same pattern as other transformer tests.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import logging

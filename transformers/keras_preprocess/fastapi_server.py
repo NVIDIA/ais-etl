@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Keras Preprocessing ETL Transformer (FastAPI)
 
@@ -8,8 +11,6 @@ Environment Variables:
     AIS_TARGET_URL      - AIStore target URL (required for hpull mode)
     TRANSFORM           - JSON string with transformation parameters for ImageDataGenerator
     FORMAT              - Output image format (default: JPEG)
-
-Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import io

@@ -1,10 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Basic HTTP Multithreaeded Server.
 
 Steps to run:
 $ python server.py
-
-Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
 """
 import argparse
 from http.server import HTTPServer, BaseHTTPRequestHandler

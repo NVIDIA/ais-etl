@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 """
 Pytest suite for the MD5 ETL transformer.
 
@@ -6,8 +9,6 @@ communication mode (HPULL/HPUSH), and argument style (FQN vs relative), this tes
   1. Uploads sample image and text files into a fresh bucket.
   2. Creates an MD5 ETL job via `etl_factory`.
   3. Transforms each file and asserts the output matches the MD5 checksum.
-
-Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 """
 
 import logging

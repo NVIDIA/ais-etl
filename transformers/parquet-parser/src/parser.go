@@ -1,7 +1,9 @@
-// Package main provides parquet parsing functionality
 /*
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
  */
+
+// Package main provides parquet parsing functionality
 package main
 
 import (

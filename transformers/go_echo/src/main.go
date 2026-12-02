@@ -1,7 +1,9 @@
-// Package main is implementation of ID (echo) transformation in golang.
 /*
- * Copyright (c) 2021-2025, NVIDIA CORPORATION. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 2021-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
  */
+
+// Package main is implementation of ID (echo) transformation in golang.
 package main
 
 import (
