@@ -23,12 +23,38 @@ Environment variables:
 import io
 import json
 import os
+import re
 import tarfile
 from typing import Any, BinaryIO, Dict, Iterator, Optional
 
 from aistore import Client
 from aistore.sdk.etl import ETLConfig
 from aistore.sdk.etl.webserver.fastapi_server import FastAPIServer
+
+
+class _ManifestReader(io.RawIOBase):
+    """Keep the decoder open when an HTTP source closes on its last read."""
+
+    def __init__(self, source: BinaryIO):
+        self._source = source
+
+    def readable(self) -> bool:
+        return True
+
+    def readinto(self, buffer) -> int:
+        data = self._source.read(len(buffer))
+        buffer[: len(data)] = data
+        return len(data)
+
+
+def _manifest_lines(reader: BinaryIO) -> Iterator[str]:
+    # The ETL server owns the source. Only close the decoder and its adapter.
+    # A strict decoder can discard an entire buffer after streaming has begun.
+    # Preserve invalid bytes as surrogates so only their own line is skipped.
+    with io.TextIOWrapper(
+        _ManifestReader(reader), encoding="utf-8-sig", errors="surrogateescape"
+    ) as stream:
+        yield from stream
 
 
 class _StreamingTarBuffer:
@@ -156,18 +182,19 @@ class AudioManagerServer(FastAPIServer):  # pylint: disable=too-many-instance-at
         Yields:
             bytes: Chunks of the TAR archive.
         """
-        data = reader.read()
-        if isinstance(data, (bytes, bytearray)):
-            data = data.decode()
-        self.logger.info("transform_stream: received %d bytes", len(data))
-
         buf = _StreamingTarBuffer()
         processed, errors = 0, 0
 
         with tarfile.open(fileobj=buf, mode="w|", format=tarfile.GNU_FORMAT) as tar:
-            for idx, line in enumerate(
-                (l.strip() for l in data.splitlines() if l.strip()), start=1
-            ):
+            for idx, line in enumerate(_manifest_lines(reader), start=1):
+                if re.search(r"[\udc80-\udcff]", line):
+                    self.logger.warning(
+                        "Skipping invalid UTF-8 on manifest line %d", idx
+                    )
+                    continue
+                line = line.strip()
+                if not line:
+                    continue
                 record = self._process_json_line(line)
                 if record is None:
                     self.logger.warning("Skipping invalid manifest line %d", idx)
