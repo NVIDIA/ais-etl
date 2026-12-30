@@ -6,7 +6,7 @@ Pytest suite for the Audio Splitter ETL Transformer.
 
 For each combination of communication mode and FQN-flag, this test:
   1. Uploads sample audio files into a fresh bucket.
-  2. Initializes the Audio Splitter ETL with fixed from/to times.
+  2. Initializes the Audio Splitter ETL once.
   3. Fetches each transformed segment and compares it
      against a locally-trimmed version for bitwise equality.
 """
@@ -71,9 +71,7 @@ def test_audio_splitter_transform(
     path = local_audio_files[file_name]
     test_bck.object(file_name).get_writer().put_file(path)
 
-    # 2) init with fixed times
-    from_t, to_t = 1.0, 2.0
-    args = {"from_time": f"{from_t:.2f}", "to_time": f"{to_t:.2f}"}
+    # 2) initialize once for all intervals
     etl_name = etl_factory(
         tag="audio-splitter",
         server_type="fastapi",
@@ -83,10 +81,15 @@ def test_audio_splitter_transform(
     )
     logger.info("Initialized ETL %s (comm=%s, fqn=%s)", etl_name, comm_type, use_fqn)
 
-    # 3) fetch & compare
-    reader = test_bck.object(file_name).get_reader(etl=ETLConfig(etl_name, args=args))
-    transformed = reader.read_all()
-    original = Path(path).read_bytes()
-    expected = trim_audio_bytes(original, "wav", from_t, to_t)
-
-    assert transformed == expected, f"{file_name}: payload mismatch (ETL={etl_name})"
+    # 3) Exercise fractional boundaries and the unrounded duration of the file.
+    original = path.read_bytes()
+    for from_t, to_t in [(1.0, 2.0), (0.01, 0.03), (0.0, sf.info(path).duration)]:
+        args = {"from_time": str(from_t), "to_time": str(to_t)}
+        reader = test_bck.object(file_name).get_reader(
+            etl=ETLConfig(etl_name, args=args)
+        )
+        transformed = reader.read_all()
+        expected = trim_audio_bytes(original, "wav", from_t, to_t)
+        assert (
+            transformed == expected
+        ), f"{file_name}: payload mismatch for {args} (ETL={etl_name})"

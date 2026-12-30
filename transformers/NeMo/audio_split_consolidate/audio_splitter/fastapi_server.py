@@ -76,10 +76,11 @@ class AudioSplitterServer(FastAPIServer):
             with sf.SoundFile(buf_in, mode="r") as reader:
                 sr = reader.samplerate
                 ch = reader.channels
+                # Adjacent clips must map a shared timestamp to the same frame.
                 start = int(start_time * sr)
-                length = int((end_time - start_time) * sr)
+                end = int(end_time * sr)
                 reader.seek(start)
-                data = reader.read(frames=length, dtype="int16")
+                data = reader.read(frames=end - start, dtype="int16")
 
             buf_out = BytesIO()
             with sf.SoundFile(
