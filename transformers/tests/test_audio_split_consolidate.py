@@ -140,7 +140,15 @@ def test_audio_split_consolidate_transform(
     manifest_path = res_dir / manifest_name
 
     test_bck.object(wav_name).get_writer().put_file(wav_path)
-    test_bck.object(manifest_name).get_writer().put_file(manifest_path)
+    # Unicode line separators inside JSON strings are part of the record.
+    lines = manifest_path.read_text(encoding="utf-8").splitlines()
+    records = []
+    for line, separator in zip(lines, ("\u2028", "\u2029", "\u0085"), strict=True):
+        record = json.loads(line)
+        record["note"] = f"before{separator}after"
+        records.append(json.dumps(record, ensure_ascii=False))
+    manifest_bytes = "\n".join(records).encode("utf-8")
+    test_bck.object(manifest_name).get_writer().put_content(manifest_bytes)
 
     # 2) init ETLs
 
@@ -174,6 +182,23 @@ def test_audio_split_consolidate_transform(
     )
 
     # Build expected tar locally & compare
-    manifest_bytes = manifest_path.read_bytes()
     expected_tar = build_expected_tar(test_bck, manifest_bytes, splitter_etl)
     compare_tar_contents(actual_tar, expected_tar)
+
+    if not use_fqn:
+        # A client can receive a readable but truncated TAR if decoding fails
+        # after the first response chunk has already been sent.
+        records = [
+            json.dumps(
+                {"id": "test-audio-wav", "part": i, "from_time": 0, "to_time": 0.01}
+            ).encode()
+            for i in range(141)
+        ]
+        manifest = test_bck.object("late-invalid-byte.jsonl")
+        manifest.get_writer().put_content(
+            b"\n".join([*records[:-1], b"\xff", records[-1]])
+        )
+        output = manifest.get_reader(etl=ETLConfig(name=manager_etl)).read_all()
+        with tarfile.open(fileobj=BytesIO(output)) as archive:
+            assert archive.getnames() == [f"test-audio-wav_{i}.wav" for i in range(141)]
+            assert archive.extractfile("test-audio-wav_140.wav").read()
